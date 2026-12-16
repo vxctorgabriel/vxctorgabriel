@@ -1,47 +1,26 @@
+<!-- Gerado por profile/render.mjs. Para mudar algo, edite profile/config.json. -->
 <div align="center">
 
-<h1>Victor Gabriel</h1>
+<img src="profile/cards/header-dark.svg" width="100%" alt="Victor Gabriel: Desenvolvedor Python e JavaScript · IA aplicada, Aracaju, Brasil">
 
-<p><b>Desenvolvedor Python e JavaScript · IA aplicada</b><br>Aracaju, SE</p>
+<img src="profile/cards/about-dark.svg" width="100%" alt="Sobre mim, em formato de git log">
 
-<a href="https://www.linkedin.com/in/victor-g-santos-b97a422b5"><img src="https://img.shields.io/badge/LinkedIn-0d1117?style=flat-square&logo=linkedin&logoColor=4493f8" alt="LinkedIn" /></a>
-<a href="mailto:victorvgas@hotmail.com"><img src="https://img.shields.io/badge/Email-0d1117?style=flat-square&logo=maildotru&logoColor=4493f8" alt="Email" /></a>
+<img src="profile/cards/stack-dark.svg" width="100%" alt="Stack: Python, JavaScript, HTML, CSS, React, Git, GitHub, VS Code, Figma, Claude, ChatGPT, Cursor, Copilot">
 
-<br><br>
+<img src="profile/cards/stats-dark.svg" width="49%" alt="Estatísticas do GitHub">
+<img src="profile/cards/languages-dark.svg" width="49%" alt="Linguagens mais usadas">
 
-<img src="https://ghchart.rshah.org/4493f8/vxctorgabriel" width="100%" alt="Contribuições de Victor Gabriel no GitHub" />
+<img src="profile/cards/streak-dark.svg" width="100%" alt="Gráfico de contribuições e sequências">
+
+<img src="profile/cards/projects-dark.svg" width="100%" alt="Projetos">
+
+<a href="https://github.com/vxctorgabriel?tab=repositories"><img src="profile/cards/project-1-dark.svg" width="49%" alt="Estruturas de Dados &amp; Algoritmos: Listas, pilhas, filas, árvores, busca e ordenação implementadas do zero em Python."></a>
+<a href="https://github.com/vxctorgabriel?tab=repositories"><img src="profile/cards/project-2-dark.svg" width="49%" alt="Laboratório de IA: Experimentos e automações com modelos de linguagem."></a>
+
+<a href="https://github.com/vxctorgabriel"><img src="profile/cards/link-github-dark.svg" width="23%" alt="GitHub"></a>
+<a href="https://www.linkedin.com/in/victor-g-santos-b97a422b5"><img src="profile/cards/link-linkedin-dark.svg" width="23%" alt="LinkedIn"></a>
+<a href="mailto:victorvgas@hotmail.com"><img src="profile/cards/link-email-dark.svg" width="23%" alt="Email"></a>
+
+<img src="profile/cards/footer-dark.svg" width="100%" alt="git push origin main: Everything up-to-date">
 
 </div>
-
-<br>
-
-<p align="center">
-  <img src="rede-neural.svg" width="100%" alt="Rede neural animada" />
-</p>
-
-## Sobre
-
-Desenvolvo aplicações em Python e JavaScript e gosto de entender as coisas por baixo dos panos, de estruturas de dados a como modelos de linguagem recuperam contexto.
-
-Hoje estou explorando como integrar modelos de linguagem a produtos reais, com foco em RAG e engenharia de contexto. Acredito que boas ferramentas aceleram o trabalho, mas o que sustenta um projeto é fundamento sólido.
-
-## Projetos
-
-| Projeto | Descrição |
-| --- | --- |
-| **[Estruturas de Dados & Algoritmos](#)** | Listas, pilhas, filas, árvores, busca e ordenação implementadas do zero em Python. |
-| **[Laboratório de IA](#)** | Experimentos e automações com modelos de linguagem. |
-
-## Stack
-
-<p>
-  <img src="https://img.shields.io/badge/Python-0d1117?style=flat-square&logo=python&logoColor=4493f8" alt="Python" />
-  <img src="https://img.shields.io/badge/JavaScript-0d1117?style=flat-square&logo=javascript&logoColor=4493f8" alt="JavaScript" />
-  <img src="https://img.shields.io/badge/HTML-0d1117?style=flat-square&logo=html5&logoColor=4493f8" alt="HTML" />
-  <img src="https://img.shields.io/badge/CSS-0d1117?style=flat-square&logo=css&logoColor=4493f8" alt="CSS" />
-  <img src="https://img.shields.io/badge/React-0d1117?style=flat-square&logo=react&logoColor=4493f8" alt="React" />
-  <img src="https://img.shields.io/badge/Git-0d1117?style=flat-square&logo=git&logoColor=4493f8" alt="Git" />
-  <img src="https://img.shields.io/badge/Figma-0d1117?style=flat-square&logo=figma&logoColor=4493f8" alt="Figma" />
-</p>
-
-**IA no dia a dia:** Claude, ChatGPT, Cursor, GitHub Copilot

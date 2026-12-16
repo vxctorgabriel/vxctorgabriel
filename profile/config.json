@@ -1,0 +1,90 @@
+{
+  "username": "vxctorgabriel",
+  "shortName": "VICTOR",
+  "fullName": "Victor Gabriel",
+  "role": "Desenvolvedor Python e JavaScript · IA aplicada",
+  "location": "Aracaju, Brasil",
+
+  "theme": "dark",
+
+  "photo": "profile/photo.jpg",
+
+  "about": [
+    {
+      "message": "feat: prontuário eletrônico integrado a IA para um médico real",
+      "body": "automatiza registros clínicos e agiliza a consulta ao histórico do paciente",
+      "date": "hoje"
+    },
+    {
+      "message": "study: RAG, fine-tuning e engenharia de contexto",
+      "body": "boas práticas de desenvolvimento assistido por IA, avaliação de LLMs",
+      "date": "esta semana"
+    },
+    {
+      "message": "init: primeira versão do prontuário eletrônico",
+      "body": "do problema real do consultório ao primeiro protótipo",
+      "date": "out 2026"
+    },
+    {
+      "message": "git init: primeiro repositório no GitHub",
+      "body": "estruturas de dados e algoritmos do zero em Python",
+      "date": "auto"
+    }
+  ],
+
+  "stack": [
+    { "name": "Python", "icon": "python" },
+    { "name": "JavaScript", "icon": "javascript" },
+    { "name": "HTML", "icon": "html5" },
+    { "name": "CSS", "icon": "css" },
+    { "name": "React", "icon": "react" },
+    { "name": "Git", "icon": "git" },
+    { "name": "GitHub", "icon": "github" },
+    { "name": "VS Code", "icon": "line:code" },
+    { "name": "Figma", "icon": "figma" },
+    { "name": "Claude", "icon": "claude" },
+    { "name": "ChatGPT", "icon": "line:chat" },
+    { "name": "Cursor", "icon": "cursor" },
+    { "name": "Copilot", "icon": "githubcopilot" }
+  ],
+
+  "projects": [
+    {
+      "name": "Estruturas de Dados & Algoritmos",
+      "url": "https://github.com/vxctorgabriel?tab=repositories",
+      "description": "Listas, pilhas, filas, árvores, busca e ordenação implementadas do zero em Python.",
+      "language": "Python",
+      "tags": ["algoritmos", "estruturas-de-dados", "python"]
+    },
+    {
+      "name": "Laboratório de IA",
+      "url": "https://github.com/vxctorgabriel?tab=repositories",
+      "description": "Experimentos e automações com modelos de linguagem.",
+      "language": "Python",
+      "tags": ["llm", "automação"]
+    }
+  ],
+
+  "links": [
+    { "label": "GitHub", "url": "https://github.com/vxctorgabriel", "icon": "github" },
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/victor-g-santos-b97a422b5", "icon": "line:linkedin" },
+    { "label": "Email", "url": "mailto:victorvgas@hotmail.com", "icon": "line:mail" }
+  ],
+
+  "colors": {
+    "light": {
+      "card": "#FBF3EC",
+      "border": "#EAD3CC",
+      "text": "#1E0B0C",
+      "secondary": "#7A5E5A",
+      "levels": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"]
+    },
+    "dark": {
+      "card": "#140A0B",
+      "border": "#2E1A1C",
+      "text": "#FBF3EC",
+      "secondary": "#A98F8B",
+      "levels": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"]
+    }
+  }
+}
