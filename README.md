@@ -1,28 +1,31 @@
 # Victor Gabriel
 
+**Desenvolvedor Python e JavaScript · IA aplicada** · Aracaju, SE
+
 <p align="center">
   <img src="rede-neural.svg" width="100%" alt="Rede neural animada" />
 </p>
 
-Desenvolvedor de software de Aracaju, SE. Gosto de transformar problemas em soluções simples e funcionais, com código limpo e boas bases de lógica e estruturas de dados.
+Desenvolvo [tipo de aplicação] e gosto de entender as coisas por baixo dos panos, de estruturas de dados a como modelos de linguagem recuperam contexto. [Aberto a oportunidades de estágio / júnior.]
 
 ### Atualmente
 
-Desenvolvendo aplicações em Python e JavaScript e explorando como integrar modelos de linguagem a produtos reais, com atenção a RAG e engenharia de contexto. Acredito que boas ferramentas aceleram o trabalho, mas o que sustenta um projeto é fundamento sólido.
+Construindo [nome do projeto], um [o que ele faz] usando RAG com [stack]. Acredito que boas ferramentas aceleram o trabalho, mas o que sustenta um projeto é fundamento sólido.
 
 ### Projetos
 
-**[Estruturas de Dados & Algoritmos](#)**
-Listas, pilhas, filas, árvores, busca e ordenação implementadas do zero em Python.
+- **[Estruturas de Dados & Algoritmos](#)**: listas, pilhas, filas, árvores, busca e ordenação implementadas do zero em Python.  
+  <sub>Python</sub>
 
-**[Laboratório de IA](#)**
-Experimentos e automações com modelos de linguagem.
+- **[[Nome específico do projeto de IA]](#)**: [o que faz, em uma frase].  
+  <sub>Python · [API] · [banco vetorial]</sub>
 
-### Ferramentas
+### Stack
 
 **Linguagens:** Python, JavaScript, HTML, CSS  
-**Frameworks e ambiente:** React, Git, GitHub, VS Code, Figma  
-**IA:** Claude, ChatGPT, Cursor, GitHub Copilot
+**Web:** React  
+**IA:** [APIs, embeddings, banco vetorial, frameworks]  
+**Ferramentas:** Git, GitHub, VS Code, Figma
 
 ### Contato
 
