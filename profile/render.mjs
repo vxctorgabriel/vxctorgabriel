@@ -261,58 +261,6 @@ async function svg({ w, h, mode, title, body, anim }) {
 
 // ---------- 1. cabeçalho ----------
 
-const FONT5x7 = {
-  A: ['.###.', '#...#', '#...#', '#####', '#...#', '#...#', '#...#'],
-  B: ['####.', '#...#', '#...#', '####.', '#...#', '#...#', '####.'],
-  C: ['.####', '#....', '#....', '#....', '#....', '#....', '.####'],
-  D: ['####.', '#...#', '#...#', '#...#', '#...#', '#...#', '####.'],
-  E: ['#####', '#....', '#....', '####.', '#....', '#....', '#####'],
-  F: ['#####', '#....', '#....', '####.', '#....', '#....', '#....'],
-  G: ['.####', '#....', '#....', '#.###', '#...#', '#...#', '.####'],
-  H: ['#...#', '#...#', '#...#', '#####', '#...#', '#...#', '#...#'],
-  I: ['#####', '..#..', '..#..', '..#..', '..#..', '..#..', '#####'],
-  J: ['..###', '...#.', '...#.', '...#.', '...#.', '#..#.', '.##..'],
-  K: ['#...#', '#..#.', '#.#..', '##...', '#.#..', '#..#.', '#...#'],
-  L: ['#....', '#....', '#....', '#....', '#....', '#....', '#####'],
-  M: ['#...#', '##.##', '#.#.#', '#.#.#', '#...#', '#...#', '#...#'],
-  N: ['#...#', '##..#', '#.#.#', '#..##', '#...#', '#...#', '#...#'],
-  O: ['.###.', '#...#', '#...#', '#...#', '#...#', '#...#', '.###.'],
-  P: ['####.', '#...#', '#...#', '####.', '#....', '#....', '#....'],
-  Q: ['.###.', '#...#', '#...#', '#...#', '#.#.#', '#..#.', '.##.#'],
-  R: ['####.', '#...#', '#...#', '####.', '#.#..', '#..#.', '#...#'],
-  S: ['.####', '#....', '#....', '.###.', '....#', '....#', '####.'],
-  T: ['#####', '..#..', '..#..', '..#..', '..#..', '..#..', '..#..'],
-  U: ['#...#', '#...#', '#...#', '#...#', '#...#', '#...#', '.###.'],
-  V: ['#...#', '#...#', '#...#', '#...#', '#...#', '.#.#.', '..#..'],
-  W: ['#...#', '#...#', '#...#', '#.#.#', '#.#.#', '##.##', '#...#'],
-  X: ['#...#', '#...#', '.#.#.', '..#..', '.#.#.', '#...#', '#...#'],
-  Y: ['#...#', '#...#', '.#.#.', '..#..', '..#..', '..#..', '..#..'],
-  Z: ['#####', '....#', '...#.', '..#..', '.#...', '#....', '#####'],
-  0: ['.###.', '#...#', '#..##', '#.#.#', '##..#', '#...#', '.###.'],
-  1: ['..#..', '.##..', '..#..', '..#..', '..#..', '..#..', '.###.'],
-  2: ['.###.', '#...#', '....#', '...#.', '..#..', '.#...', '#####'],
-  3: ['####.', '....#', '....#', '.###.', '....#', '....#', '####.'],
-  4: ['#...#', '#...#', '#...#', '#####', '....#', '....#', '....#'],
-  5: ['#####', '#....', '####.', '....#', '....#', '#...#', '.###.'],
-  6: ['.###.', '#....', '#....', '####.', '#...#', '#...#', '.###.'],
-  7: ['#####', '....#', '...#.', '..#..', '.#...', '.#...', '.#...'],
-  8: ['.###.', '#...#', '#...#', '.###.', '#...#', '#...#', '.###.'],
-  9: ['.###.', '#...#', '#...#', '.####', '....#', '....#', '.###.'],
-  ' ': ['.....', '.....', '.....', '.....', '.....', '.....', '.....'],
-  '-': ['.....', '.....', '.....', '.###.', '.....', '.....', '.....'],
-};
-
-function nameMask(name) {
-  const letters = [...name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase()].slice(0, 8);
-  const cols = letters.length * 6 - 1;
-  const on = new Set();
-  letters.forEach((ch, li) => {
-    const g = FONT5x7[ch] ?? FONT5x7[' '];
-    g.forEach((row, y) => [...row].forEach((v, x) => v === '#' && on.add(`${li * 6 + x},${y}`)));
-  });
-  return { cols, on };
-}
-
 // Rosto em ASCII: ASCII_COLS x ASCII_ROWS células. Cada caractere em monoespaçada tem
 // 0.6em de largura, então a célula é 6x9 px e a grade inteira continua quadrada (360x360).
 const ASCII_COLS = 60;
@@ -494,42 +442,9 @@ async function cardHeader(mode) {
     if (spans)
       b += `<text class="${anim.cls('fade', y * 0.045, 0.25)}" y="${fy + y * ASCII_LH + 8}" font-size="${ASCII_FONT}" font-weight="700">${spans}</text>`;
   });
-  // nome em 5x7 sobre um "gráfico de contribuições"
-  const { cols: nameCols, on } = nameMask(config.shortName);
-  const GC = 52;
-  const GR = 11;
-  const gp = 14.5;
-  const gs = 12;
+  // cargo e local, no mesmo lugar de quando havia o letreiro com o nome acima
   const gx = 470;
-  const gy = 52;
-  const ox = Math.floor((GC - nameCols) / 2);
-  const oy = 2;
-  const rand = rng(config.username);
-  const bgLevels = mode === 'light' ? [0, 0, 0, 0, 0, 0, 0, 1, 1, 2] : [0, 0, 0, 0, 0, 0, 1, 1, 1, 2];
-  for (let y = 0; y < GR; y++)
-    for (let x = 0; x < GC; x++) {
-      const lvl = bgLevels[Math.floor(rand() * bgLevels.length)];
-      b += `<rect class="${anim.cls('pop', x * 0.014 + rand() * 0.25)}" x="${r1(gx + x * gp)}" y="${r1(gy + y * gp)}" width="${gs}" height="${gs}" rx="2.5" fill="${L[lvl]}"/>`;
-    }
-  const nameFill = mode === 'light' ? L[3] : L[4];
-  let clip = '';
-  for (const k of on) {
-    const [x, y] = k.split(',').map(Number);
-    const X = r1(gx + (x + ox) * gp);
-    const Y = r1(gy + (y + oy) * gp);
-    b += `<rect class="${anim.cls('pop', 1.1 + x * 0.055)}" x="${X}" y="${Y}" width="${gs}" height="${gs}" rx="2.5" fill="${nameFill}"/>`;
-    clip += `<rect x="${X}" y="${Y}" width="${gs}" height="${gs}" rx="2.5"/>`;
-  }
-  // brilho suave que passa pelo nome
-  const sweepW = 170;
-  const travel = GC * gp + sweepW + 40;
-  b += `<defs><clipPath id="nm">${clip}</clipPath><linearGradient id="sw" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>`;
-  b += `<g clip-path="url(#nm)"><rect class="sw" x="${gx - sweepW - 20}" y="${gy}" width="${sweepW}" height="${GR * gp}" fill="url(#sw)" opacity="0"/></g>`;
-  const s0 = anim.pct(4.3);
-  const s1 = anim.pct(6.3);
-  anim.extra += `@keyframes swp{0%,${s0}%{opacity:0;transform:translateX(0)}${r1(s0 + 1)}%{opacity:1}${r1(s1 - 1)}%{opacity:1}${s1}%,100%{opacity:0;transform:translateX(${travel}px)}}.sw{animation:swp 12s ease-in-out infinite}`;
-  // cargo e local
-  const ty = gy + GR * gp + 58;
+  const ty = 269.5;
   b += `<text class="${anim.cls('rise', 0.5)}" x="${gx}" y="${ty}" font-size="25" font-weight="700" fill="${c.text}">${esc(config.role)}</text>`;
   b += `<g class="${anim.cls('rise', 0.7)}"><rect x="${gx}" y="${ty + 26}" width="12" height="12" rx="2.5" fill="${L[3]}"/><text x="${gx + 22}" y="${ty + 37}" font-size="18" fill="${c.secondary}">${esc(config.location)}</text></g>`;
   b += `<text class="${anim.cls('rise', 0.9)}" x="${gx}" y="${ty + 72}" font-size="16" fill="${c.secondary}">${esc(config.fullName)} · @${esc(config.username)}</text>`;
