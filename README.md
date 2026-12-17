@@ -1,7 +1,7 @@
 <!-- Gerado por profile/render.mjs. Para mudar algo, edite profile/config.json. -->
 <div align="center">
 
-<img src="profile/cards/header-dark.svg" width="100%" alt="Victor Gabriel: Desenvolvedor Python e JavaScript · IA aplicada, Aracaju, Brasil">
+<img src="profile/cards/header-dark.svg" width="100%" alt="Victor Gabriel: Desenvolvedor · IA aplicada, Aracaju, Brasil">
 
 <img src="profile/cards/about-dark.svg" width="100%" alt="Sobre mim, em formato de git log">
 
