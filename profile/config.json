@@ -7,7 +7,8 @@
 
   "theme": "dark",
 
-  "photo": "profile/photo.jpg",
+  "photo": "profile/lee.png",
+  "photoInvert": true,
 
   "about": [
     {

@@ -313,7 +313,17 @@ function nameMask(name) {
   return { cols, on };
 }
 
-// Rosto: 40x40 níveis de luminância 0..6, ou -1 para fundo.
+// Rosto em ASCII: ASCII_COLS x ASCII_ROWS células. Cada caractere em monoespaçada tem
+// 0.6em de largura, então a célula é 6x9 px e a grade inteira continua quadrada (360x360).
+const ASCII_COLS = 60;
+const ASCII_ROWS = 40;
+const ASCII_CW = 6; // largura da célula = avanço da JetBrains Mono em 10px
+const ASCII_LH = 9; // altura da linha
+const ASCII_FONT = 10;
+// do mais leve ao mais denso; o fundo fica vazio
+const ASCII_RAMP = '.:-=+*#%@';
+
+// Rosto: grade ASCII_ROWS x ASCII_COLS de brilho 0..1 (equalizado), ou -1 para fundo.
 async function faceGrid() {
   const candidates = [];
   if (config.photo) candidates.push(path.resolve(root, config.photo));
@@ -327,26 +337,35 @@ async function faceGrid() {
       }
     }
   }
-  return { grid: pixelPerson(), source: null };
+  return { grid: asciiPerson(), source: null };
 }
 
 async function faceFromImage(file) {
-  const N = 40;
+  const W = ASCII_COLS;
+  const N = ASCII_ROWS;
   let img = sharp(file).rotate();
   if (config.photoCrop) img = img.extract(config.photoCrop); // { left, top, width, height }, opcional
-  const { data: buf } = await img
-    .resize(N, N, { fit: 'cover', position: sharp.strategy.attention })
+  // recorta um quadrado e só depois estica para a grade, que tem células mais altas que largas
+  const square = await img
+    .resize(N * 6, N * 6, { fit: 'cover', position: sharp.strategy.attention })
     .removeAlpha()
-    .raw()
-    .toBuffer({ resolveWithObject: true });
-  const px = (x, y) => [buf[(y * N + x) * 3], buf[(y * N + x) * 3 + 1], buf[(y * N + x) * 3 + 2]];
-  // cor de fundo = média dos cantos
-  const corners = [];
-  for (const [cx, cy] of [[0, 0], [N - 2, 0], [0, N - 2], [N - 2, N - 2]])
-    for (let dy = 0; dy < 2; dy++) for (let dx = 0; dx < 2; dx++) corners.push(px(cx + dx, cy + dy));
-  const bg = [0, 1, 2].map((i) => corners.reduce((s, c) => s + c[i], 0) / corners.length);
-  const spread = Math.max(...corners.map((c) => Math.hypot(c[0] - bg[0], c[1] - bg[1], c[2] - bg[2])));
-  const plain = spread < 45; // só trata como fundo liso se os cantos forem parecidos
+    .toBuffer();
+  let small = sharp(square).resize(W, N, { fit: 'fill' }).removeAlpha();
+  // "photoInvert": true troca claro por escuro (bom para arte em preto e branco, como mangá)
+  if (config.photoInvert) small = small.negate({ alpha: false });
+  const { data: buf } = await small.raw().toBuffer({ resolveWithObject: true });
+  const px = (x, y) => [buf[(y * W + x) * 3], buf[(y * W + x) * 3 + 1], buf[(y * W + x) * 3 + 2]];
+  // cor de fundo = a cor mais comum na borda da imagem
+  const border = [];
+  for (let x = 0; x < W; x++) border.push(px(x, 0), px(x, N - 1));
+  for (let y = 1; y < N - 1; y++) border.push(px(0, y), px(W - 1, y));
+  const bucket = (c) => c.map((v) => v >> 5).join(',');
+  const counts = new Map();
+  for (const c of border) counts.set(bucket(c), (counts.get(bucket(c)) ?? 0) + 1);
+  const [top, topCount] = [...counts].sort((a, b) => b[1] - a[1])[0];
+  const same = border.filter((c) => bucket(c) === top);
+  const bg = [0, 1, 2].map((i) => same.reduce((s, c) => s + c[i], 0) / same.length);
+  const plain = topCount / border.length >= 0.5; // só trata como fundo liso se dominar a borda
   const isBg = (x, y) => {
     const c = px(x, y);
     return Math.hypot(c[0] - bg[0], c[1] - bg[1], c[2] - bg[2]) < 38;
@@ -354,11 +373,12 @@ async function faceFromImage(file) {
   const empty = new Set();
   if (plain) {
     const queue = [];
-    for (let i = 0; i < N; i++) queue.push([i, 0], [i, N - 1], [0, i], [N - 1, i]);
+    for (let i = 0; i < W; i++) queue.push([i, 0], [i, N - 1]);
+    for (let i = 0; i < N; i++) queue.push([0, i], [W - 1, i]);
     while (queue.length) {
       const [x, y] = queue.pop();
       const k = `${x},${y}`;
-      if (x < 0 || y < 0 || x >= N || y >= N || empty.has(k) || !isBg(x, y)) continue;
+      if (x < 0 || y < 0 || x >= W || y >= N || empty.has(k) || !isBg(x, y)) continue;
       empty.add(k);
       queue.push([x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]);
     }
@@ -368,25 +388,40 @@ async function faceFromImage(file) {
     return 0.2126 * r + 0.7152 * g + 0.0722 * b;
   };
   const fg = [];
-  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (!empty.has(`${x},${y}`)) fg.push(lum(x, y));
+  for (let y = 0; y < N; y++) for (let x = 0; x < W; x++) if (!empty.has(`${x},${y}`)) fg.push(lum(x, y));
   fg.sort((a, b) => a - b);
-  const cuts = [1, 2, 3, 4, 5, 6].map((k) => fg[Math.floor((k / 7) * (fg.length - 1))] ?? 0);
+  // brilho equalizado: fração dos pixels do rosto mais escuros que este
+  const rank = (l) => {
+    let lo = 0;
+    let hi = fg.length;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (fg[mid] < l) lo = mid + 1;
+      else hi = mid;
+    }
+    return fg.length ? Math.min(lo / fg.length, 0.999) : 0.5;
+  };
   const grid = [];
   for (let y = 0; y < N; y++) {
     const row = [];
-    for (let x = 0; x < N; x++) {
-      if (empty.has(`${x},${y}`)) row.push(-1);
-      else {
-        const l = lum(x, y);
-        row.push(cuts.filter((c) => l > c).length);
-      }
-    }
+    for (let x = 0; x < W; x++) row.push(empty.has(`${x},${y}`) ? -1 : rank(lum(x, y)));
     grid.push(row);
   }
   return grid;
 }
 
-function pixelPerson() {
+// Sem foto: o boneco de 40x40 níveis 0..6, reamostrado para a grade ASCII.
+function asciiPerson() {
+  const base = basePerson();
+  return Array.from({ length: ASCII_ROWS }, (_, y) =>
+    Array.from({ length: ASCII_COLS }, (_, x) => {
+      const v = base[Math.floor((y * 40) / ASCII_ROWS)][Math.floor((x * 40) / ASCII_COLS)];
+      return v < 0 ? -1 : (v + 0.5) / 7;
+    }),
+  );
+}
+
+function basePerson() {
   const N = 40;
   const grid = [];
   for (let y = 0; y < N; y++) {
@@ -416,7 +451,7 @@ function pixelPerson() {
 }
 
 const face = await faceGrid();
-console.log(face.source ? `Rosto: redesenhado a partir de ${face.source}.` : 'Rosto: sem foto, usando o ícone em pixel art.');
+console.log(face.source ? `Rosto: redesenhado em ASCII a partir de ${face.source}.` : 'Rosto: sem foto, usando o ícone em ASCII.');
 
 async function cardHeader(mode) {
   const c = config.colors[mode];
@@ -429,17 +464,36 @@ async function cardHeader(mode) {
       ? ramp(['#4A0508', '#9A0B10', '#E1141A', '#F08A80', '#F7C6BF'], 7)
       : ramp(['#4A0A0E', '#9A1218', '#E1141A', '#FF5A5E', '#FFC2C0'], 7);
   let b = '';
-  // rosto
-  const fp = 9;
-  const fs = 7.4;
+  // rosto em ASCII: uma linha de texto por fileira, impressa de cima para baixo como num terminal.
+  // A cor segue o brilho; o caractere segue a "tinta" (no tema escuro, claro = denso).
   const fx = 46;
   const fy = 30;
-  face.grid.forEach((row, y) =>
+  face.grid.forEach((row, y) => {
+    let spans = '';
+    let run = null;
+    const flush = () => {
+      // um x por caractere: a grade fica certa mesmo se a fonte cair para outra não monoespaçada
+      if (run) {
+        const xs = [...run.chars].map((_, i) => fx + (run.x + i) * ASCII_CW).join(' ');
+        spans += `<tspan x="${xs}" fill="${run.fill}">${esc(run.chars)}</tspan>`;
+      }
+      run = null;
+    };
     row.forEach((v, x) => {
-      const fill = v < 0 ? L[0] : shades[v];
-      b += `<rect class="${anim.cls('pop', (x + y) * 0.022)}" x="${fx + x * fp}" y="${fy + y * fp}" width="${fs}" height="${fs}" rx="1.6" fill="${fill}"/>`;
-    }),
-  );
+      if (v < 0) return flush();
+      const fill = shades[Math.min(6, Math.floor(v * 7))];
+      const ink = mode === 'dark' ? v : 1 - v;
+      const ch = ASCII_RAMP[Math.min(ASCII_RAMP.length - 1, Math.floor(ink * ASCII_RAMP.length))];
+      if (run && run.fill === fill && run.x + run.chars.length === x) run.chars += ch;
+      else {
+        flush();
+        run = { x, fill, chars: ch };
+      }
+    });
+    flush();
+    if (spans)
+      b += `<text class="${anim.cls('fade', y * 0.045, 0.25)}" y="${fy + y * ASCII_LH + 8}" font-size="${ASCII_FONT}" font-weight="700">${spans}</text>`;
+  });
   // nome em 5x7 sobre um "gráfico de contribuições"
   const { cols: nameCols, on } = nameMask(config.shortName);
   const GC = 52;
