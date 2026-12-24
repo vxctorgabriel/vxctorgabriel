@@ -5,7 +5,7 @@
 
 <img src="profile/cards/about-dark.svg" width="100%" alt="Sobre mim, em formato de git log">
 
-<img src="profile/cards/stack-dark.svg" width="100%" alt="Stack: Python, JavaScript, HTML, CSS, React, Git, GitHub, VS Code, Figma, Claude, ChatGPT, Cursor, Copilot">
+<img src="profile/cards/stack-dark.svg" width="100%" alt="Stack: Python, JavaScript, HTML, CSS, React, Git, GitHub, VS Code, Figma, Claude, Codex, Cursor, Copilot">
 
 <img src="profile/cards/stats-dark.svg" width="49%" alt="Estatísticas do GitHub">
 <img src="profile/cards/languages-dark.svg" width="49%" alt="Linguagens mais usadas">

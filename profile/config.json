@@ -44,7 +44,7 @@
     { "name": "VS Code", "icon": "line:code" },
     { "name": "Figma", "icon": "figma" },
     { "name": "Claude", "icon": "claude" },
-    { "name": "ChatGPT", "icon": "line:chat" },
+    { "name": "Codex", "icon": "line:terminal" },
     { "name": "Cursor", "icon": "cursor" },
     { "name": "Copilot", "icon": "githubcopilot" }
   ],

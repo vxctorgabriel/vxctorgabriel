@@ -219,6 +219,7 @@ class Anim {
 const LINE_ICONS = {
   code: '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',
   chat: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01" stroke-width="2.6"/>',
+  terminal: '<path d="M3 4h18v16H3z"/><path d="M7 9l3 3-3 3M13 15h4"/>',
   linkedin: '<path d="M3 3h18v18H3z"/><path d="M7.5 10.5v6M7.5 7.5v.01M11 16.5v-6M11 13.5c0-2 1.3-3 2.8-3s2.7 1 2.7 3v3"/>',
   mail: '<path d="M3 6h18v12H3z"/><path d="M3 7l9 6.5L21 7"/>',
   square: '<path d="M4 4h16v16H4z"/>',
